@@ -1,0 +1,99 @@
+<body>
+  
+  <div class="weirdthing">
+    
+  <div class="smallercircle"> 
+   
+    
+  <div class="squarethings1">
+  <div class="squarethings2">
+  <div class="squarethings3">
+  <div class="squarethings4">
+  <div class="squarethings5">
+  
+  </div>
+  
+</body>
+<head>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 400px;
+      height: 300px;
+      background-color: #E98F6B;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .weirdthing {
+      width: 200px;
+      height: 200;
+      background-color: #FFFFFF;
+      border-radius: 120px;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+     
+    }
+    .smallercircle {
+      width: 160px;
+      height: 160px;
+      background-color: #8B4646;
+      border-radius: 120px;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      margin: 20;
+     //* not sure why i neededmaring *//
+    }
+    .squarethings2 {
+      width: 50px;
+      height: 80px;
+      background-color: #E98F6B;
+      border-radius: 0%;
+      position: fixed;
+      bottom: 110;
+      right: 250;
+      justify-content: center;
+      align-items: center;
+    }
+    .squarethings3 {
+      width: 50px;
+      height: 80px;
+      background-color: #E98F6B;
+      border-radius: 0%;
+      position: fixed;
+      bottom: 110;
+      right: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .squarethings4 {
+      width: 20px;
+      height: 80px;
+      background-color: #FFFFFF;
+      border-radius: 0%;
+      position: fixed;
+      bottom: 110;
+      right: 230;
+      justify-content: center;
+      align-items: center;
+    }
+    .squarethings5 {
+      width: 20px;
+      height: 80px;
+      background-color: #FFFFFF;
+      border-radius: 0%;
+      position: fixed;
+      bottom: 110;
+      right: 150;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
