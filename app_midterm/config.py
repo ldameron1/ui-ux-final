@@ -15,5 +15,5 @@ POSTHOG_API_KEY = ''
 POSTHOG_HOST = 'https://us.i.posthog.com'
 
 # Your student details — used for PostHog user identification (Activity 2)
-STUDENT_NAME  = 'Musashi Miyamoto'
-STUDENT_EMAIL = 'mmiyamoto@myemail.edu'
+STUDENT_NAME  = 'Tareah Ellington'
+STUDENT_EMAIL = '@oakland.edu'

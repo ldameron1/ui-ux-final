@@ -2,7 +2,7 @@
 CA — PostHog UX Analytics Lab
 CSI 3210 · Oakland University
 
-Scenario: ShopUX — a three-step UX-book e-commerce checkout funnel.
+Scenario: ShopSoup — a three-step UX-soup e-commerce checkout funnel.
 Students navigate through the app while PostHog records every event,
 then explore the data in the PostHog dashboard.
 
@@ -26,10 +26,11 @@ ph = Posthog(project_api_key=POSTHOG_API_KEY, host=POSTHOG_HOST, sync_mode=True)
 app = Flask(__name__)
 app.secret_key = 'csi3210-posthog-lab'
 
+# Updated product catalog for soups while keeping the exact schema structure
 PRODUCTS = [
-    {'id': 'p1', 'title': "Don't Make Me Think",           'author': 'Steve Krug',      'price': 29.99},
-    {'id': 'p2', 'title': 'The Design of Everyday Things', 'author': 'Don Norman',      'price': 24.99},
-    {'id': 'p3', 'title': 'Lean UX',                       'author': 'Gothelf & Seiden','price': 34.99},
+    {'id': 'p1', 'title': 'Creamy Tomato Basil',  'author': 'Chef Auguste',   'price': 8.99},
+    {'id': 'p2', 'title': 'Classic Chicken Noodle', 'author': 'Grandma Julia',  'price': 9.99},
+    {'id': 'p3', 'title': 'French Onion Supreme', 'author': 'Chef Escoffier', 'price': 11.99},
 ]
 
 def get_uid():
@@ -46,7 +47,7 @@ def home():
     uid = get_uid()
     ph.capture(distinct_id=uid, event='page_view', properties={
         'page':  'home',
-        'title': 'ShopUX — UX Design Books',
+        'title': 'ShopSoup — Artisanal Soups',
     })
     return render_template('home.html', uid=uid)
 
@@ -56,7 +57,7 @@ def products():
     uid = get_uid()
     ph.capture(distinct_id=uid, event='page_view', properties={'page': 'products'})
     ph.capture(distinct_id=uid, event='viewed_product_list', properties={
-        'category': 'UX Books',
+        'category': 'Gourmet Soups',
         'count':    len(PRODUCTS),
     })
     return render_template('products.html', uid=uid, products=PRODUCTS)
