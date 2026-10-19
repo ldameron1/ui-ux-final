@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Browse Books{% endblock %}
+{% block title %}Browse Soups{% endblock %}
+
 {% block content %}
   <div class="step-bar">
     <span class="done">① Home</span>
@@ -9,23 +10,23 @@
     <span>⑤ Confirmed</span>
   </div>
 
-  <h1>UX Design Books</h1>
-  <h2>Pick a title to add to your cart</h2>
+  <h1>Gourmet Soups</h1>
+  <h2>Select a soup to add to your order</h2>
 
-  <p style="font-size:0.82rem; color:#475569; margin-bottom:1.2rem;">
+  <p style="font-size:0.82rem; color:#78716c; margin-bottom:1.2rem;">
     PostHog events fired:
     <span class="badge">page_view {page: 'products'}</span>
     <span class="badge">viewed_product_list {count: 3}</span>
   </p>
 
   {% for p in products %}
-  <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-    <div>
-      <p style="font-weight:700; font-size:1.05rem;">{{ p.title }}</p>
-      <p style="color:#64748b; font-size:0.88rem;">{{ p.author }}</p>
+  <div class="card product-row">
+    <div class="product-info">
+      <h3>{{ p.title }}</h3>
+      <p>Prepared by {{ p.author }}</p>
     </div>
-    <div style="text-align:right; flex-shrink:0;">
-      <p style="font-weight:700; font-size:1.1rem; margin-bottom:0.5rem;">${{ '%.2f' % p.price }}</p>
+    <div style="text-align:right;">
+      <div class="product-price">${{ '%.2f' % p.price }}</div>
       <a href="/cart?id={{ p.id }}" class="btn btn-primary">Add to Cart</a>
     </div>
   </div>

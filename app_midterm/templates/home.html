@@ -1,36 +1,32 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
-<!-- this basically means, puts the bar thing up at the top consistently -->
+
 {% block content %}
   <div class="step-bar">
-    <span class="active"><a href="/products" class="btn btn-primary">Home</a></span>
-    <span><a href="/products" class="btn btn-primary">Purchase Soups</a></span>
-    <span><a href="/cart" class="btn btn-primary">View Cart</a></span>
-    <span><a href="/checkout" class="btn btn-primary">Checkout</a></span>
-    <span><a href="/products" class="btn btn-primary">Confirmation/Order History</a></span> 
+    <span class="active">① Home</span>
+    <span>② Browse</span>
+    <span>③ Cart</span>
+    <span>④ Checkout</span>
+    <span>⑤ Confirmed</span>
   </div>
-<!-- reference: w3 schools https://www.w3schools.com/html/html_images.asp?_gl=1*66yxw9*_gcl_au*NDMzNTk3MDU2LjE3OTA4NzQyNzA.*_ga*MTYwMDM3NDU5OC4xNzkwODc0MjE5*_ga_9YNMTB56NB*czE3OTIzMDYzMDQkbzIkZzAkdDE3OTIzMDYzMDQkajYwJGwwJGgw -->
- <!-- also, ironicalyl, needed to ask gemini how to do comments -->
-  <h1>Welcome to Soup™ </h1>
-  <h2>Welcome to the Soup Store. Don't buy clothes here.</h2>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Soupe_%C3%A0_l%27oignon.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original" alt="The best soup in the world" style="width:300px;height:200px;">
 
- <div class="card">
-   <!-- <p style="margin-bottom:1rem;">
-      This is a <strong>mock e-commerce store</strong> built for your PostHog lab.
-      Every page you visit fires a PostHog event. Your goal is to navigate through
-      the full checkout funnel and then explore the data in your PostHog dashboard.
+  <h1>Welcome to ShopSoup</h1>
+  <h2>Artisanal soups made fresh daily.</h2>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Soupe_%C3%A0_l%27oignon.jpg" 
+       alt="Delicious Soups" class="hero-img">
+
+  <div class="card">
+    <p style="margin-bottom:1rem;">
+      Welcome to our soup store! Select from our freshly made daily specials and proceed through the checkout process.
     </p>
-    <p style="margin-bottom:1.2rem; font-size:0.88rem; color:#475569;">
-      PostHog event fired on this page: <span class="badge">page_view {page: 'home'}</span>
-    </p> -->
-    <a href="/products" class="btn btn-primary">Purchase Soups →</a>
+    <a href="/products" class="btn btn-primary">Browse Soups →</a>
   </div>
 
-  <div class="card" style="background:#fefce8; border-color:#fde68a;">
-    <p style="font-size:0.85rem; color:#92400e;">
-      <strong>Lab tip:</strong> Keep your PostHog dashboard open in another tab
-      (Activity → Live Events) as you navigate — watch events appear in real time.
+  <div class="card card-tip">
+    <p style="font-size:0.85rem;">
+      <strong>Lab Tip:</strong> Keep your PostHog dashboard open in another tab 
+      (<em>Activity → Live Events</em>) as you navigate to watch events in real time.
     </p>
   </div>
 {% endblock %}
