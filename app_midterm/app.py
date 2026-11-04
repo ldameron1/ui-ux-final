@@ -123,6 +123,11 @@ def reset():
     session.clear()
     return redirect(url_for('home'))
 
+@app.route('/storybook')
+def storybook():
+    uid = get_uid()
+    return render_template('storybook.html', uid=uid)
+
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

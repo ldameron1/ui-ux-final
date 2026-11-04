@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}UI Component Storybook{% endblock %}
+
+{% block content %}
+<style>
+  .storybook-container { display: flex; min-height: 500px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+  .sb-sidebar { width: 220px; background: #1e293b; color: #f8fafc; padding: 1rem; }
+  .sb-sidebar h3 { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .sb-sidebar ul { list-style: none; padding: 0; }
+  .sb-sidebar li { padding: 0.5rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.875rem; margin-bottom: 0.25rem; }
+  .sb-sidebar li:hover { background: #334155; }
+  .sb-sidebar li.active { background: #0284c7; color: white; font-weight: 600; }
+  .sb-canvas { flex: 1; padding: 2rem; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .sb-preview { width: 100%; max-width: 400px; text-align: center; }
+</style>
+
+<h1>Component Storybook</h1>
+<h2>Isolated UI Component Preview</h2>
+
+<div class="storybook-container">
+  <div class="sb-sidebar">
+    <h3>Components</h3>
+    <ul>
+      <li class="active" onclick="renderStory(event, 'btn-primary')">Button / Primary</li>
+      <li onclick="renderStory(event, 'btn-secondary')">Button / Secondary</li>
+      <li onclick="renderStory(event, 'product-card')">Card / Product Row</li>
+      <li onclick="renderStory(event, 'badge-event')">Badge / PostHog Event</li>
+    </ul>
+  </div>
+
+  <div class="sb-canvas">
+    <div id="story-preview" class="sb-preview">
+      <!-- Default view: Primary Button -->
+      <button class="btn btn-primary" style="padding:0.75rem 1.5rem; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function renderStory(evt, storyId) {
+    document.querySelectorAll('.sb-sidebar li').forEach(el => el.classList.remove('active'));
+    evt.target.classList.add('active');
+    
+    const preview = document.getElementById('story-preview');
+
+    if (storyId === 'btn-primary') {
+      preview.innerHTML = `<button style="padding:0.75rem 1.5rem; background:#0284c7; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Proceed to Checkout →</button>`;
+    } else if (storyId === 'btn-secondary') {
+      preview.innerHTML = `<button style="padding:0.75rem 1.5rem; background:#64748b; color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">← Back to Menu</button>`;
+    } else if (storyId === 'product-card') {
+      preview.innerHTML = `
+        <div style="border:1px solid #e2e8f0; padding:1rem; border-radius:8px; text-align:left; background:#f8fafc;">
+          <h3 style="margin:0 0 0.25rem 0;">Creamy Tomato Basil</h3>
+          <p style="color:#64748b; font-size:0.85rem; margin:0 0 0.5rem 0;">Prepared by Chef Auguste</p>
+          <strong style="color:#0284c7;">$8.99</strong>
+        </div>`;
+    } else if (storyId === 'badge-event') {
+      preview.innerHTML = `<span style="background:#e0f2fe; color:#0369a1; padding:0.25rem 0.75rem; border-radius:999px; font-family:monospace; font-size:0.85rem;">added_to_cart {product_id: "p1"}</span>`;
+    }
+  }
+</script>
+{% endblock %}
