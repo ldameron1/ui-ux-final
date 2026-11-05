@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}ShopUX{% endblock %} — CSI3210 PostHog Lab</title>
+  <title>{% block title %}ShopSoup{% endblock %} — Gourmet Soups</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/bookstore.css') }}">
 </head>
 <body>
   <header>
-    <a href="/" style="color:#f8fafc; font-weight:700; font-size:1.1rem;">Soup Store</a>
+    <a href="/" class="logo">🍲 ShopSoup</a>
     <nav>
       <a href="/">Home</a>
       <a href="/products">Soups</a>
-      <a href="/reset">↺ Reset session</a>
+      <a href="/reset">↺ Reset Session</a>
     </nav>
   </header>
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer>CSI 3210 — PostHog Lab · User ID: {{ uid }}</footer>
+  <footer>© ShopSoup Artisanal Bistro</footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ShopSoup — Modern Gourmet UX Layout
+   ShopSoup — Artisanal Gourmet UX & Design System
    ========================================================================== */
 
 *, *::before, *::after {
@@ -9,19 +9,20 @@
 }
 
 :root {
-  --primary: #c2410c;         
-  --primary-hover: #9a3412;   
-  --bg-main: #fafaf9;         
+  --primary: #c2410c; 
+  --primary-hover: #9a3412; 
+  --primary-light: #fff7ed;
+  --bg-main: #fafaf9; 
   --card-bg: #ffffff;
-  --text-dark: #1c1917;      
+  --text-dark: #1c1917; 
   --text-muted: #78716c;
   --border-color: #e7e5e4;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-dark);
   line-height: 1.6;
@@ -34,18 +35,17 @@ body {
 header {
   background: #1c1917;
   color: #f5f5f4;
-  padding: 1rem 2rem;
+  padding: 1.1rem 2.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: var(--shadow-sm);
 }
 
-header .logo {
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1.25rem;
-  text-decoration: none;
+header a[style*="font-weight:700"] {
+  font-size: 1.3rem !important;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -53,14 +53,14 @@ header .logo {
 
 nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.75rem;
   align-items: center;
 }
 
 header a {
-  color: #a8a29e;
+  color: #d6d3d1;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
   transition: color 0.2s ease;
 }
@@ -71,34 +71,34 @@ header a:hover {
 
 /* ── Main Layout ───────────────────────────────────────────────────────── */
 main {
-  max-width: 800px;
+  max-width: 760px;
   width: 100%;
-  margin: 2.5rem auto;
+  margin: 3rem auto;
   padding: 0 1.5rem;
   flex: 1;
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 800;
   color: #1c1917;
-  margin-bottom: 0.3rem;
-  letter-spacing: -0.025em;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
   font-weight: 400;
 }
 
-/* ── Cards & Callouts ──────────────────────────────────────────────────── */
+/* ── Cards & Surfaces ──────────────────────────────────────────────────── */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: 14px;
+  padding: 1.6rem;
   margin-bottom: 1.25rem;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -106,18 +106,13 @@ h2 {
 
 .card:hover {
   box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .card-info {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e40af;
-}
-
-.card-tip {
-  background: #fefce8;
-  border-color: #fde68a;
-  color: #854d0e;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0369a1;
 }
 
 .card-success {
@@ -125,33 +120,41 @@ h2 {
   border-color: #bbf7d0;
 }
 
+/* Hide Lab-Specific Banners & Badges */
+.card-tip, 
+.badge,
+p[style*="PostHog"],
+div[style*="PostHog"],
+span[class*="badge"] {
+  display: none !important;
+}
+
 /* ── Progress Funnel Bar ────────────────────────────────────────────────── */
 .step-bar {
   display: flex;
-  background: #e7e5e4;
-  border-radius: 8px;
+  background: #f5f5f4;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
+  padding: 3px;
 }
 
 .step-bar span {
   flex: 1;
-  padding: 0.65rem 0.5rem;
-  font-size: 0.8rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #78716c;
   text-align: center;
-  border-right: 2px solid var(--bg-main);
-  white-space: nowrap;
-}
-
-.step-bar span:last-child {
-  border-right: none;
+  border-radius: 7px;
+  transition: all 0.2s ease;
 }
 
 .step-bar span.active {
   background: var(--primary);
   color: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
 .step-bar span.done {
@@ -159,32 +162,35 @@ h2 {
   color: #ffffff;
 }
 
-/* ── Product List Layout ────────────────────────────────────────────────── */
+/* ── Product Catalog Layout ────────────────────────────────────────────── */
 .product-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .product-info h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  color: #1c1917;
 }
 
 .product-info p {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  margin-top: 0.15rem;
 }
 
 .product-price {
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  color: var(--primary);
   margin-bottom: 0.5rem;
   text-align: right;
 }
 
-/* ── Forms & Inputs ────────────────────────────────────────────────────── */
+/* ── Form Inputs ────────────────────────────────────────────────────────── */
 .form-group {
   margin-bottom: 1.25rem;
 }
@@ -192,88 +198,82 @@ h2 {
 .form-group label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  color: #292524;
   margin-bottom: 0.4rem;
 }
 
 .form-group input {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 0.95rem;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.95rem;
+  background-color: #fafaf9;
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .form-group input:focus {
+  background-color: #ffffff;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
 }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 .btn-group {
   display: flex;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 9px;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   border: none;
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 46px;
 }
 
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
+  box-shadow: 0 2px 4px rgba(194, 65, 12, 0.2);
 }
 
 .btn-primary:hover {
   background: var(--primary-hover);
+  box-shadow: 0 4px 8px rgba(194, 65, 12, 0.3);
 }
 
 .btn-secondary {
-  background: #f5f5f4;
+  background: #ffffff;
   color: var(--text-dark);
-  border: 1px solid #d6d3d1;
+  border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: #e7e5e4;
+  background: #f5f5f4;
+  border-color: #d6d3d1;
 }
 
 .btn-full {
   width: 100%;
 }
 
-/* ── Badges ─────────────────────────────────────────────────────────────── */
-.badge {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
-}
-
 .hero-img {
   width: 100%;
-  max-height: 320px;
+  max-height: 340px;
   object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 1.75rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -281,7 +281,7 @@ h2 {
 footer {
   text-align: center;
   padding: 2rem 1rem;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   border-top: 1px solid var(--border-color);
   background: #ffffff;

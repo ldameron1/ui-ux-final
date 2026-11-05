@@ -3,11 +3,11 @@
 
 {% block content %}
   <div class="step-bar">
-   <span class="active"><a href="/products" class="btn btn-primary">Home</a></span>
-    <span><a href="/products" class="btn btn-primary">Purchase Soups</a></span>
-    <span><a href="/cart" class="btn btn-primary">View Cart</a></span>
-    <span><a href="/checkout" class="btn btn-primary">Checkout</a></span>
-    <span><a href="/products" class="btn btn-primary">Confirmation/Order History</a></span> 
+    <span class="done">① Home</span>
+    <span class="done">② Browse</span>
+    <span class="done">③ Cart</span>
+    <span class="done">④ Checkout</span>
+    <span class="done">⑤ Confirmed</span>
   </div>
 
   <div class="card card-success" style="text-align:center; padding:2rem;">
@@ -17,26 +17,8 @@
     <p style="font-weight:600;">{{ product.title }}</p>
   </div>
 
-  <div class="card card-info">
-    <p style="font-weight:700; margin-bottom:0.3rem;">PostHog Event Fired:</p>
-    <p style="font-size:0.85rem;">
-      <span class="badge">completed_purchase</span>
-      <code>{order_id: '{{ order_id }}', revenue: {{ product.price }}}</code>
-    </p>
-  </div>
-
-  <div class="card card-tip">
-    <p style="font-weight:700; margin-bottom:0.5rem;">🎯 Next Steps for the Lab</p>
-    <ol style="padding-left:1.2rem; font-size:0.88rem; line-height:2;">
-      <li>Go to your PostHog dashboard → <strong>Activity → Live Events</strong> and take a screenshot.</li>
-      <li>Go to <strong>People</strong> and find your identified user — screenshot your profile.</li>
-      <li>Go to <strong>Insights → New → Funnel</strong> and build the checkout funnel.</li>
-      <li>Click <a href="/reset">↺ Reset session</a> and run through the funnel 2 more times for data.</li>
-    </ol>
-  </div>
-
   <div class="btn-group">
-    <a href="/reset" class="btn btn-secondary">↺ Run Again (New Session)</a>
+    <a href="/reset" class="btn btn-secondary">↺ New Session</a>
     <a href="/products" class="btn btn-primary">Browse More Soups</a>
   </div>
 {% endblock %}

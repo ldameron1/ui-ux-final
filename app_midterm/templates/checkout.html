@@ -3,32 +3,25 @@
 
 {% block content %}
   <div class="step-bar">
-    <span class="active"><a href="/products" class="btn btn-primary">Home</a></span>
-    <span><a href="/products" class="btn btn-primary">Purchase Soups</a></span>
-    <span><a href="/cart" class="btn btn-primary">View Cart</a></span>
-    <span><a href="/checkout" class="btn btn-primary">Checkout</a></span>
-    <span><a href="/products" class="btn btn-primary">Confirmation/Order History</a></span> 
+    <span class="done">① Home</span>
+    <span class="done">② Browse</span>
+    <span class="done">③ Cart</span>
+    <span class="active">④ Checkout</span>
+    <span>⑤ Confirmed</span>
   </div>
 
   <h1>Checkout</h1>
-  <h2>Identify yourself for PostHog profiling</h2>
-
-  <div class="card card-info">
-    <p style="font-size:0.85rem;">
-      <strong>PostHog Action:</strong> Submitting this form calls <code>posthog.identify()</code>, 
-      linking your anonymous UUID to your student name and email.
-    </p>
-  </div>
+  <h2>Enter your details to complete your order</h2>
 
   <form method="POST" action="/checkout">
     <div class="card">
       <div class="form-group">
-        <label for="name">Full name</label>
+        <label for="name">Full Name</label>
         <input type="text" id="name" name="name" value="{{ default_name }}" required>
       </div>
 
       <div class="form-group">
-        <label for="email">Oakland Email</label>
+        <label for="email">Email Address</label>
         <input type="email" id="email" name="email" value="{{ default_email }}" required>
       </div>
 
@@ -38,7 +31,7 @@
       </div>
 
       <button type="submit" class="btn btn-primary btn-full">
-        Place Order &amp; Identify in PostHog →
+        Place Order →
       </button>
     </div>
   </form>
