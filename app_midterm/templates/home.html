@@ -2,24 +2,62 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-  <div class="step-bar">
-    <span class="active">① Home</span>
-    <span>② Browse</span>
-    <span>③ Cart</span>
-    <span>④ Checkout</span>
-    <span>⑤ Confirmed</span>
-  </div>
 
-  <h1>Welcome to ShopSoup</h1>
-  <h2>Artisanal soups made fresh daily.</h2>
+  <section class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Small-Batch Kitchen • Est. 2026</span>
+      <h1>Comfort in every slow-simmered ladle.</h1>
+      <p>
+        We roast our own bones, peel local root vegetables at dawn, and simmer every kettle for up to 12 hours. Delivered piping hot or ready for curbside pickup.
+      </p>
+      <div class="hero-actions">
+        <a href="/products" class="btn btn-primary">Explore Today's Kettle →</a>
+        <a href="/cart?id=p1" class="btn btn-secondary">Quick Order Tomato Basil</a>
+      </div>
+      <div class="trust-row">
+        <span>🌿 Farm-Fresh Produce</span>
+        <span>🥖 Hearth-Baked Breads</span>
+        <span>⚡ 20-Min Pickup</span>
+      </div>
+    </div>
 
-  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Soupe_%C3%A0_l%27oignon.jpg" 
-       alt="Delicious Soups" class="hero-img">
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+           alt="Artisanal soup bowl with herbs and bread">
+      <div class="floating-caption">
+        <strong>Today's Chef Pick</strong>
+        <span>Creamy San Marzano Tomato Basil</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <p style="margin-bottom:1rem;">
-      Welcome to our gourmet soup store! Explore our handcrafted daily specials and order online for quick pickup or delivery.
-    </p>
-    <a href="/products" class="btn btn-primary">Browse Soups →</a>
-  </div>
+  <section class="section-spacer">
+    <div class="section-header">
+      <div>
+        <h2>Customer Favorites</h2>
+        <p class="subtitle">Our highest-rated bowls ladled fresh this morning</p>
+      </div>
+      <a href="/products" class="text-link">View Full Menu →</a>
+    </div>
+
+    <div class="featured-grid">
+      {% for p in featured %}
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="{{ p.image }}" alt="{{ p.title }}">
+          <span class="tag-pill">{{ p.tag }}</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <h3>{{ p.title }}</h3>
+            <span class="price">${{ '%.2f' % p.price }}</span>
+          </div>
+          <p class="chef-credit">By {{ p.author }} • {{ p.calories }}</p>
+          <p class="desc">{{ p.description }}</p>
+          <a href="/cart?id={{ p.id }}" class="btn btn-primary btn-full">Add Bowl to Order</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
 {% endblock %}

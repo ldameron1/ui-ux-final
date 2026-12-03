@@ -2,23 +2,34 @@
 {% block title %}Order Confirmed{% endblock %}
 
 {% block content %}
-  <div class="step-bar">
-    <span class="done">① Home</span>
-    <span class="done">② Browse</span>
-    <span class="done">③ Cart</span>
-    <span class="done">④ Checkout</span>
-    <span class="done">⑤ Confirmed</span>
-  </div>
 
-  <div class="card card-success" style="text-align:center; padding:2rem;">
-    <p style="font-size:2.5rem; color:#16a34a; margin-bottom:0.3rem;">✓</p>
-    <h1 style="color:#16a34a; margin-bottom:0.3rem;">Order Confirmed!</h1>
-    <p style="color:#78716c; margin-bottom:0.5rem;">Order ID: <strong>{{ order_id }}</strong></p>
-    <p style="font-weight:600;">{{ product.title }}</p>
-  </div>
+  <div class="card card-success" style="text-align:center; padding:2.5rem 2rem;">
+    <div class="success-icon">✓</div>
+    <h1 style="color:#14532d; margin-bottom:0.25rem;">Order Sent to the Kitchen!</h1>
+    <p style="color:#166534; margin-bottom:1.25rem;">
+      Thank you, <strong>{{ order.customer_name }}</strong>! Your {{ order.order_type }} order is being ladled fresh.
+    </p>
 
-  <div class="btn-group">
-    <a href="/reset" class="btn btn-secondary">↺ New Session</a>
-    <a href="/products" class="btn btn-primary">Browse More Soups</a>
+    <div class="receipt-box">
+      <div class="receipt-header">
+        <span>Order Reference</span>
+        <strong>{{ order_id }}</strong>
+      </div>
+      {% for item in order['items'] %}
+      <div class="receipt-row">
+        <span>{{ item.qty }}× {{ item.title }}</span>
+        <span>${{ '%.2f' % item.line_total }}</span>
+      </div>
+      {% endfor %}
+      <div class="receipt-total">
+        <span>Total Paid</span>
+        <span>${{ '%.2f' % order.total }}</span>
+      </div>
+    </div>
+
+    <div class="btn-group" style="justify-content:center; margin-top:1.75rem;">
+      <a href="/reset" class="btn btn-secondary">↺ Start New Customer Session</a>
+      <a href="/products" class="btn btn-primary">Order Again</a>
+    </div>
   </div>
 {% endblock %}

@@ -3,21 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}ShopSoup{% endblock %} — Gourmet Soups</title>
+  <title>{% block title %}ShopSoup{% endblock %} — Artisanal Soup Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/bookstore.css') }}">
 </head>
 <body>
+  <div class="announcement-bar">
+    🔥 Simmering fresh daily in small batches • Free sourdough slice with every 2 bowls!
+  </div>
   <header>
-    <a href="/" class="logo">🍲 ShopSoup</a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/products">Soups</a>
-      <a href="/reset">↺ Reset Session</a>
-    </nav>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span>ShopSoup</span>
+      </a>
+      <nav>
+        <a href="/" class="{% if request.path == '/' %}nav-active{% endif %}">Home</a>
+        <a href="/products" class="{% if request.path == '/products' %}nav-active{% endif %}">Menu</a>
+        <a href="/cart" class="nav-cart">
+          <span>Cart</span>
+          <span class="cart-pill">{{ cart_count }}</span>
+        </a>
+        <a href="/reset" class="nav-reset" title="Reset Lab Session">↺ New Session</a>
+      </nav>
+    </div>
   </header>
+
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer>© ShopSoup Artisanal Bistro</footer>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>ShopSoup Artisanal Bistro</strong>
+        <p>Handcrafted broths, local produce & crusty hearth breads.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/products">Daily Menu</a>
+        <a href="/cart">Your Order</a>
+        <a href="/reset">Reset Session</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,33 +1,80 @@
 {% extends "base.html" %}
-{% block title %}Cart{% endblock %}
+{% block title %}Your Cart{% endblock %}
 
 {% block content %}
-  <div class="step-bar">
-    <span class="done">① Home</span>
-    <span class="done">② Browse</span>
-    <span class="active">③ Cart</span>
-    <span>④ Checkout</span>
-    <span>⑤ Confirmed</span>
-  </div>
 
-  <h1>Your Order</h1>
-  <h2>Review your selected item</h2>
+  <h1>Your Soup Bag</h1>
+  <p class="subtitle">Review your bowls and adjust quantities before checkout.</p>
 
-  <div class="card product-row">
-    <div>
-      <p style="font-weight:700;">{{ product.title }}</p>
-      <p style="color:#78716c; font-size:0.88rem;">{{ product.author }}</p>
+  {% if items %}
+    <div class="cart-layout">
+      <div class="cart-items-col">
+        {% for item in items %}
+        <div class="card cart-row">
+          <div class="cart-item-info">
+            <h3>{{ item.title }}</h3>
+            <p class="chef-credit">{{ item.author }} • ${{ '%.2f' % item.price }} each</p>
+          </div>
+
+          <div class="qty-controls">
+            <a href="/cart?id={{ item.id }}&action=dec" class="qty-btn">−</a>
+            <span class="qty-val">{{ item.qty }}</span>
+            <a href="/cart?id={{ item.id }}&action=add" class="qty-btn">+</a>
+          </div>
+
+          <div class="cart-line-total">
+            <strong>${{ '%.2f' % item.line_total }}</strong>
+            <a href="/cart?id={{ item.id }}&action=remove" class="remove-link">Remove</a>
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="upsell-box">
+          <span>🥖 Forgot bread for dipping?</span>
+          <div class="upsell-btns">
+            {% for s in sides %}
+            <a href="/cart?id={{ s.id }}" class="btn btn-secondary btn-sm">+ {{ s.title }} (${{ '%.2f' % s.price }})</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary-col">
+        <div class="card summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span>${{ '%.2f' % subtotal }}</span>
+          </div>
+          <div class="summary-line">
+            <span>Estimated Tax (6%)</span>
+            <span>${{ '%.2f' % tax }}</span>
+          </div>
+          <div class="summary-line">
+            <span>Eco-Insulated Packaging</span>
+            <span style="color:#15803d; font-weight:600;">FREE</span>
+          </div>
+          <hr class="divider">
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${{ '%.2f' % total }}</span>
+          </div>
+
+          <a href="/checkout" class="btn btn-primary btn-full" style="margin-top:1rem;">
+            Proceed to Checkout →
+          </a>
+          <a href="/products" class="btn btn-secondary btn-full" style="margin-top:0.6rem;">
+            ← Add More Soups
+          </a>
+        </div>
+      </div>
     </div>
-    <p style="font-weight:700; font-size:1.1rem;">${{ '%.2f' % product.price }}</p>
-  </div>
-
-  <div class="card product-row">
-    <p style="font-weight:700;">Total</p>
-    <p style="font-weight:700; font-size:1.2rem; color:var(--primary);">${{ '%.2f' % product.price }}</p>
-  </div>
-
-  <div class="btn-group">
-    <a href="/products" class="btn btn-secondary">← Back to Menu</a>
-    <a href="/checkout" class="btn btn-primary">Proceed to Checkout →</a>
-  </div>
+  {% else %}
+    <div class="card empty-state">
+      <div style="font-size:3rem; margin-bottom:0.5rem;">🥣</div>
+      <h3>Your soup bowl is currently empty</h3>
+      <p>Head over to today's menu to pick out something warm and delicious.</p>
+      <a href="/products" class="btn btn-primary" style="margin-top:1.25rem;">Browse Today's Soups</a>
+    </div>
+  {% endif %}
 {% endblock %}

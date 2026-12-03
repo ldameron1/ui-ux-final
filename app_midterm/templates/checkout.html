@@ -2,37 +2,76 @@
 {% block title %}Checkout{% endblock %}
 
 {% block content %}
-  <div class="step-bar">
-    <span class="done">① Home</span>
-    <span class="done">② Browse</span>
-    <span class="done">③ Cart</span>
-    <span class="active">④ Checkout</span>
-    <span>⑤ Confirmed</span>
-  </div>
 
   <h1>Checkout</h1>
-  <h2>Enter your details to complete your order</h2>
+  <p class="subtitle">Complete your details so our kitchen can start ladling your order.</p>
 
-  <form method="POST" action="/checkout">
-    <div class="card">
-      <div class="form-group">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" value="{{ default_name }}" required>
+  <div class="cart-layout">
+    <form method="POST" action="/checkout" class="cart-items-col">
+      <div class="card">
+        <h3 style="margin-bottom:1rem;">1. Fulfillment Method</h3>
+        <div class="radio-grid">
+          <label class="radio-card">
+            <input type="radio" name="order_type" value="Curbside Pickup" checked>
+            <div>
+              <strong>Curbside Pickup</strong>
+              <span>Ready in 15–20 mins</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="order_type" value="Hot Delivery">
+            <div>
+              <strong>Hot Local Delivery</strong>
+              <span>Insulated thermal bag</span>
+            </div>
+          </label>
+        </div>
+
+        <h3 style="margin:1.5rem 0 1rem;">2. Contact Details</h3>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" value="{{ default_name }}" placeholder="e.g. Alex Rivera" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address (for receipt & live tracking)</label>
+          <input type="email" id="email" name="email" value="{{ default_email }}" placeholder="alex@oakland.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Kitchen Notes (Optional)</label>
+          <input type="text" id="notes" name="notes" placeholder="Extra crackers, no garnish, allergies...">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Place Order • ${{ '%.2f' % total }} →
+        </button>
       </div>
+    </form>
 
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" value="{{ default_email }}" required>
+    <div class="cart-summary-col">
+      <div class="card summary-card">
+        <h3>In Your Order</h3>
+        {% for item in items %}
+        <div class="summary-line">
+          <span>{{ item.qty }}× {{ item.title }}</span>
+          <span>${{ '%.2f' % item.line_total }}</span>
+        </div>
+        {% endfor %}
+        <hr class="divider">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>${{ '%.2f' % subtotal }}</span>
+        </div>
+        <div class="summary-line">
+          <span>Tax</span>
+          <span>${{ '%.2f' % tax }}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Due</span>
+          <span>${{ '%.2f' % total }}</span>
+        </div>
       </div>
-
-      <div style="background:#f5f5f4; border-radius:8px; padding:0.9rem 1rem; margin-bottom:1.25rem;">
-        <p style="font-size:0.85rem; font-weight:600;">Order Summary</p>
-        <p style="font-size:0.88rem; color:#78716c;">{{ product.title }} — ${{ '%.2f' % product.price }}</p>
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-full">
-        Place Order →
-      </button>
     </div>
-  </form>
+  </div>
 {% endblock %}
