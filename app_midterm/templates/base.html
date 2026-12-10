@@ -25,7 +25,12 @@
           <span>Cart</span>
           <span class="cart-pill">{{ cart_count }}</span>
         </a>
-        <a href="/reset" class="nav-reset" title="Reset Lab Session">↺ New Session</a>
+        {% if session.get('user') %}
+          <span style="font-size:0.85rem; color:#fed7aa; font-weight:600;">Hi, {{ session['user']['name'].split()[0] }}</span>
+          <a href="/logout" class="nav-reset">Sign Out</a>
+        {% else %}
+          <a href="/auth" class="{% if request.path == '/auth' %}nav-active{% endif %}">Sign In</a>
+        {% endif %}
       </nav>
     </div>
   </header>

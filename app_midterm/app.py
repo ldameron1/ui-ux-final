@@ -16,7 +16,6 @@ ph = Posthog(project_api_key=POSTHOG_API_KEY, host=POSTHOG_HOST, sync_mode=True)
 app = Flask(__name__)
 app.secret_key = 'csi3210-posthog-lab'
 
-# Enriched soup catalog (retains original 'id', 'title', 'author', 'price' keys)
 PRODUCTS = [
     {
         'id': 'p1',
@@ -69,14 +68,12 @@ ALL_ITEMS = {item['id']: item for item in (PRODUCTS + SIDES)}
 
 
 def get_uid():
-    """Return a stable anonymous ID for this browser session."""
     if 'uid' not in session:
         session['uid'] = str(uuid.uuid4())
     return session['uid']
 
 
 def get_cart_details():
-    """Build full cart summary from session dictionary {item_id: qty}."""
     raw_cart = session.get('cart', {})
     items = []
     subtotal = 0.0
@@ -95,14 +92,13 @@ def get_cart_details():
             })
 
     subtotal = round(subtotal, 2)
-    tax = round(subtotal * 0.06, 2)  # 6% MI sales tax
+    tax = round(subtotal * 0.06, 2)
     total = round(subtotal + tax, 2)
     return items, subtotal, tax, total, total_qty
 
 
 @app.context_processor
 def inject_cart_count():
-    """Make cart item count available globally in base.html navbar."""
     _, _, _, _, total_qty = get_cart_details()
     return {'cart_count': total_qty}
 
@@ -142,7 +138,7 @@ def cart():
         if action == 'add':
             raw_cart[pid] = raw_cart.get(pid, 0) + 1
             session['cart'] = raw_cart
-            session['cart_item'] = product  # Maintain compatibility with single-item fallback
+            session['cart_item'] = product
             ph.capture(distinct_id=uid, event='added_to_cart', properties={
                 'product_id':   product['id'],
                 'product_name': product['title'],
@@ -175,7 +171,6 @@ def checkout():
     uid = get_uid()
     items, subtotal, tax, total, total_qty = get_cart_details()
 
-    # Fallback if user navigates directly to /checkout with empty cart
     if not items:
         fallback = PRODUCTS[0]
         session['cart'] = {fallback['id']: 1}
@@ -213,6 +208,7 @@ def checkout():
         return redirect(url_for('confirmation'))
 
     ph.capture(distinct_id=uid, event='page_view', properties={'page': 'checkout'})
+    user = session.get('user', {})
     return render_template(
         'checkout.html',
         uid=uid,
@@ -220,8 +216,8 @@ def checkout():
         subtotal=subtotal,
         tax=tax,
         total=total,
-        default_name=STUDENT_NAME,
-        default_email=STUDENT_EMAIL,
+        default_name=user.get('name', STUDENT_NAME),
+        default_email=user.get('email', STUDENT_EMAIL),
     )
 
 
@@ -246,7 +242,6 @@ def confirmation():
         'revenue':    last_order['total'],
     })
 
-    # Clear cart after order completion so next browse starts fresh
     session.pop('cart', None)
 
     return render_template(
@@ -259,7 +254,6 @@ def confirmation():
 
 @app.route('/reset')
 def reset():
-    """Clear the session so students can run through the funnel again as a new user."""
     session.clear()
     return redirect(url_for('home'))
 
@@ -268,6 +262,49 @@ def reset():
 def storybook():
     uid = get_uid()
     return render_template('storybook.html', uid=uid)
+
+
+@app.route('/auth', methods=['GET', 'POST'])
+def auth():
+    uid = get_uid()
+    mode = request.args.get('mode', 'signin')
+
+    if request.method == 'POST':
+        action = request.form.get('action', 'signin')
+        email = request.form.get('email', '').strip()
+        name = request.form.get('name', '').strip()
+
+        if not name:
+            name = email.split('@')[0].replace('.', ' ').title() if email else 'Soup Lover'
+
+        session['user'] = {
+            'name': name,
+            'email': email,
+        }
+
+        ph.capture(distinct_id=uid, event='$identify', properties={
+            '$set': {
+                'name': name,
+                'email': email,
+                'course': 'CSI3210',
+            }
+        })
+        ph.capture(distinct_id=uid, event='user_authenticated', properties={
+            'method': action,
+            'email': email,
+        })
+
+        next_url = request.args.get('next') or url_for('products')
+        return redirect(next_url)
+
+    ph.capture(distinct_id=uid, event='page_view', properties={'page': 'auth', 'mode': mode})
+    return render_template('auth.html', uid=uid, mode=mode)
+
+
+@app.route('/logout')
+def logout():
+    session.pop('user', None)
+    return redirect(url_for('home'))
 
 
 if __name__ == '__main__':
