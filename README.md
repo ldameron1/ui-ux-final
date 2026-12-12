@@ -38,7 +38,7 @@ Ensure you have Conda installed on your system before setting up the project.
    ```
 *Install needed dependencies:
 	```bash
-	cd app-midterm
+	cd app_midterm
 	python -m pip install -r requirements.txt
 	```
 ### How to Run
