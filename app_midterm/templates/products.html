@@ -1,46 +1,47 @@
 {% extends "base.html" %}
-{% block title %}Today's Soup Menu{% endblock %}
+{% block title %}Daily Menu{% endblock %}
 
 {% block content %}
-
   <div class="menu-header-bar">
     <div>
-      <h1>Today's Soup Kettle</h1>
-      <p class="subtitle">All bowls are 16oz and served with cracked black pepper & fresh herbs.</p>
+      <span class="mono-label">16OZ PORCIONS · SERVED WITH CRACKED PEPPER</span>
+      <h1>Today’s Soup Kettle</h1>
     </div>
 
     <div class="filter-pills" id="filter-bar">
-      <button class="filter-btn active" onclick="filterMenu('all', this)">All Soups</button>
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All (4)</button>
       <button class="filter-btn" onclick="filterMenu('Vegetarian', this)">Vegetarian</button>
       <button class="filter-btn" onclick="filterMenu('Hearty', this)">Hearty</button>
-      <button class="filter-btn" onclick="filterMenu('Chef\'s Special', this)">Chef's Special</button>
+      <button class="filter-btn" onclick="filterMenu(&quot;Chef's Special&quot;, this)">Chef’s Special</button>
     </div>
   </div>
 
-  <div class="menu-list" id="soup-grid">
+  <div class="menu-board" id="soup-grid">
     {% for p in products %}
-    <div class="soup-item-card" data-tag="{{ p.tag }}">
+    <article class="menu-board-row" data-tag="{{ p.tag }}">
       <img src="{{ p.image }}" alt="{{ p.title }}" class="soup-thumb">
       <div class="soup-details">
         <div class="soup-title-row">
+          <span class="mono-index">0{{ loop.index }}</span>
           <h3>{{ p.title }}</h3>
-          <span class="tag-pill">{{ p.tag }}</span>
+          <span class="tag-stamp">{{ p.tag }}</span>
         </div>
-        <p class="chef-credit">Recipe by {{ p.author }} • {{ p.calories }}</p>
+        <p class="chef-credit">Prepared by {{ p.author }} · {{ p.calories }}</p>
         <p class="desc">{{ p.description }}</p>
       </div>
       <div class="soup-action">
-        <div class="product-price">${{ '%.2f' % p.price }}</div>
-        <a href="/cart?id={{ p.id }}" class="btn btn-primary">+ Add to Cart</a>
+        <div class="mono-price-lg">${{ '%.2f' % p.price }}</div>
+        <a href="/cart?id={{ p.id }}" class="btn btn-primary">+ Add Bowl</a>
       </div>
-    </div>
+    </article>
     {% endfor %}
   </div>
 
-  <div class="sides-banner">
+  <div class="sides-counter">
     <div>
-      <h3>🥖 Fresh From the Hearth Oven</h3>
-      <p>Pair your soup with warm artisanal bread for dipping.</p>
+      <span class="mono-label">HEARTH OVEN ADD-ONS</span>
+      <h3>Warm Bread for Dipping</h3>
+      <p>Baked every morning at 6:00 AM and sliced to order.</p>
     </div>
     <div class="sides-actions">
       {% for s in sides %}
@@ -55,12 +56,8 @@
     function filterMenu(tag, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.soup-item-card').forEach(card => {
-        if (tag === 'all' || card.dataset.tag === tag) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
+      document.querySelectorAll('.menu-board-row').forEach(row => {
+        row.style.display = (tag === 'all' || row.dataset.tag === tag) ? 'flex' : 'none';
       });
     }
   </script>

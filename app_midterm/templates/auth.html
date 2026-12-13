@@ -5,11 +5,11 @@
 <div class="auth-wrapper">
   <div class="auth-visual">
     <img src="https://images.unsplash.com/photo-1588566565463-180a5b2090d2?auto=format&fit=crop&w=900&q=80"
-         alt="Steaming bowl of French Onion soup">
-    <div class="auth-visual-overlay">
-      <span class="eyebrow auth-eyebrow">Soup Club Rewards</span>
-      <h2>Warm bowls, faster checkout.</h2>
-      <p>Save your favorite broths, track curbside pickup in real time, and earn a free sourdough boule every 5th order.</p>
+         alt="French Onion soup in stoneware crock">
+    <div class="auth-caption-box">
+      <span class="mono-label">SOUP CLUB LEDGER</span>
+      <h2>Warm bowls, faster pickup.</h2>
+      <p>Keep your favorite broths on file, skip checkout typing, and receive a complimentary sourdough boule every fifth order.</p>
     </div>
   </div>
 
@@ -24,10 +24,10 @@
     </div>
 
     <h1 id="auth-heading" class="auth-title">
-      {% if mode == 'signup' %}Join the Soup Club{% else %}Welcome back{% endif %}
+      {% if mode == 'signup' %}Open a Soup Club Account{% else %}Welcome Back{% endif %}
     </h1>
     <p id="auth-sub" class="subtitle auth-subtitle">
-      {% if mode == 'signup' %}Create an account for faster checkout and order history.{% else %}Sign in to access your saved details and rewards.{% endif %}
+      {% if mode == 'signup' %}Register your details for one-click curbside ordering.{% else %}Sign in to load your saved pickup details.{% endif %}
     </p>
 
     <form method="POST" action="/auth">
@@ -35,7 +35,7 @@
 
       <div class="form-group {% if mode != 'signup' %}is-hidden{% endif %}" id="name-field-group">
         <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" placeholder="e.g. Maya Lin">
+        <input type="text" id="name" name="name" placeholder="Maya Lin">
       </div>
 
       <div class="form-group">
@@ -47,7 +47,7 @@
         <div class="password-label-row">
           <label for="password">Password</label>
           <a href="#" id="forgot-link" class="forgot-link {% if mode == 'signup' %}is-hidden{% endif %}">
-            Forgot password?
+            Reset password
           </a>
         </div>
         <input type="password" id="password" name="password" placeholder="••••••••" required>
@@ -58,10 +58,10 @@
       </button>
     </form>
 
-    <div class="auth-divider"><span>or</span></div>
+    <div class="auth-divider"><span>OR CONTINUE WITHOUT AN ACCOUNT</span></div>
 
     <a href="/products" class="btn btn-secondary btn-full">
-      Continue as Guest →
+      Browse as Guest →
     </a>
   </div>
 </div>
@@ -76,10 +76,10 @@
     document.getElementById('name').required = isSignup;
     document.getElementById('forgot-link').classList.toggle('is-hidden', isSignup);
 
-    document.getElementById('auth-heading').textContent = isSignup ? 'Join the Soup Club' : 'Welcome back';
+    document.getElementById('auth-heading').textContent = isSignup ? 'Open a Soup Club Account' : 'Welcome Back';
     document.getElementById('auth-sub').textContent = isSignup
-      ? 'Create an account for faster checkout and order history.'
-      : 'Sign in to access your saved details and rewards.';
+      ? 'Register your details for one-click curbside ordering.'
+      : 'Sign in to load your saved pickup details.';
     document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account →' : 'Sign In →';
   }
 </script>

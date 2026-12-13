@@ -1,62 +1,74 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% block title %}Kitchen{% endblock %}
 
 {% block content %}
-
-  <section class="hero-grid">
+  <section class="hero-editorial">
     <div class="hero-copy">
-      <span class="eyebrow">Small-Batch Kitchen • Est. 2026</span>
+      <div class="meta-strip">
+        <span>SMALL-BATCH KITCHEN</span>
+        <span>•</span>
+        <span>12-HOUR SIMMER</span>
+      </div>
       <h1>Comfort in every slow-simmered ladle.</h1>
       <p>
-        We roast our own bones, peel local root vegetables at dawn, and simmer every kettle for up to 12 hours. Delivered piping hot or ready for curbside pickup.
+        We roast our own marrow bones, peel local root vegetables at dawn, and simmer every kettle until deep and velvety. Available for curbside pickup or insulated local courier.
       </p>
       <div class="hero-actions">
-        <a href="/products" class="btn btn-primary">Explore Today's Kettle →</a>
-        <a href="/cart?id=p1" class="btn btn-secondary">Quick Order Tomato Basil</a>
+        <a href="/products" class="btn btn-primary">View Today’s Kettle →</a>
+        <a href="/cart?id=p1" class="btn btn-secondary">Quick Add: Tomato Basil ($8.99)</a>
       </div>
-      <div class="trust-row">
-        <span>🌿 Farm-Fresh Produce</span>
-        <span>🥖 Hearth-Baked Breads</span>
-        <span>⚡ 20-Min Pickup</span>
-      </div>
+      <dl class="spec-strip">
+        <div>
+          <dt>SOURCING</dt>
+          <dd>Michigan Farm Produce</dd>
+        </div>
+        <div>
+          <dt>BAKERY</dt>
+          <dd>Naturally Leavened Hearth</dd>
+        </div>
+        <div>
+          <dt>TURNAROUND</dt>
+          <dd>15–20 Min Pickup</dd>
+        </div>
+      </dl>
     </div>
 
-    <div class="hero-media">
+    <figure class="hero-figure">
       <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
-           alt="Artisanal soup bowl with herbs and bread">
-      <div class="floating-caption">
-        <strong>Today's Chef Pick</strong>
-        <span>Creamy San Marzano Tomato Basil</span>
-      </div>
-    </div>
+           alt="Creamy San Marzano Tomato Basil soup in ceramic bowl">
+      <figcaption>
+        <span class="mono-label">FIG. 01 — CHEF’S KETTLE</span>
+        <span>Creamy San Marzano Tomato Basil, finished with Vermont cream &amp; cracked pepper.</span>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="section-spacer">
     <div class="section-header">
       <div>
-        <h2>Customer Favorites</h2>
-        <p class="subtitle">Our highest-rated bowls ladled fresh this morning</p>
+        <span class="mono-label">MORNING LADLE</span>
+        <h2>Featured Kettles</h2>
       </div>
-      <a href="/products" class="text-link">View Full Menu →</a>
+      <a href="/products" class="text-link">Full Menu &amp; Sides →</a>
     </div>
 
     <div class="featured-grid">
       {% for p in featured %}
-      <div class="menu-card">
-        <div class="menu-card-img">
+      <article class="editorial-card">
+        <div class="editorial-card-meta">
+          <span class="mono-label">NO. 0{{ loop.index }} / {{ p.tag|upper }}</span>
+          <span class="mono-price">${{ '%.2f' % p.price }}</span>
+        </div>
+        <div class="editorial-card-img">
           <img src="{{ p.image }}" alt="{{ p.title }}">
-          <span class="tag-pill">{{ p.tag }}</span>
         </div>
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3>{{ p.title }}</h3>
-            <span class="price">${{ '%.2f' % p.price }}</span>
-          </div>
-          <p class="chef-credit">By {{ p.author }} • {{ p.calories }}</p>
+        <div class="editorial-card-body">
+          <h3>{{ p.title }}</h3>
+          <p class="chef-credit">Recipe by {{ p.author }} · {{ p.calories }}</p>
           <p class="desc">{{ p.description }}</p>
-          <a href="/cart?id={{ p.id }}" class="btn btn-primary btn-full">Add Bowl to Order</a>
+          <a href="/cart?id={{ p.id }}" class="btn btn-primary btn-full">+ Add 16oz Bowl</a>
         </div>
-      </div>
+      </article>
       {% endfor %}
     </div>
   </section>
