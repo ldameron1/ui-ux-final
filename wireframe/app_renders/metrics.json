@@ -1,35 +1,35 @@
 {
   "01_home": {
     "scrollWidth": 1280,
-    "scrollHeight": 1350,
+    "scrollHeight": 1447,
     "headerRect": {
       "x": 0,
       "y": 34.84375,
       "width": 1280,
-      "height": 70.390625,
+      "height": 79.375,
       "top": 34.84375,
       "right": 1280,
-      "bottom": 105.234375,
+      "bottom": 114.21875,
       "left": 0
     },
     "mainRect": {
-      "x": 110,
-      "y": 141.234375,
-      "width": 1060,
-      "height": 1025.78125,
-      "top": 141.234375,
-      "right": 1170,
-      "bottom": 1167.015625,
-      "left": 110
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 1099.453125,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 1253.671875,
+      "left": 100
     },
     "footerRect": {
       "x": 0,
-      "y": 1231.015625,
+      "y": 1325.671875,
       "width": 1280,
-      "height": 119.34375,
-      "top": 1231.015625,
+      "height": 121.578125,
+      "top": 1325.671875,
       "right": 1280,
-      "bottom": 1350.359375,
+      "bottom": 1447.25,
       "left": 0
     }
   },
