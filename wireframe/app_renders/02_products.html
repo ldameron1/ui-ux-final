@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Menu — Daily Kettle &amp; Hearth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/bookstore.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    DAILY KETTLE REPORT — LADLING FROM 11:00 AM • COMPLIMENTARY HEARTH SOURDOUGH WITH TWO BOWLS
+  </div>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">EST. 2026</span>
+        <span class="logo-word">ShopSoup</span>
+      </a>
+      <nav>
+        <a href="/" class="">Kitchen</a>
+        <a href="/products" class="nav-active">Daily Menu</a>
+        <a href="/cart" class="nav-cart">
+          <span>Order Bag</span>
+          <span class="cart-pill">0</span>
+        </a>
+        
+          <a href="/auth" class="">Sign In</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+  <div class="menu-header-bar">
+    <div>
+      <span class="mono-label">16OZ PORCIONS · SERVED WITH CRACKED PEPPER</span>
+      <h1>Today’s Soup Kettle</h1>
+    </div>
+
+    <div class="filter-pills" id="filter-bar">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All (4)</button>
+      <button class="filter-btn" onclick="filterMenu('Vegetarian', this)">Vegetarian</button>
+      <button class="filter-btn" onclick="filterMenu('Hearty', this)">Hearty</button>
+      <button class="filter-btn" onclick="filterMenu(&quot;Chef's Special&quot;, this)">Chef’s Special</button>
+    </div>
+  </div>
+
+  <div class="menu-board" id="soup-grid">
+    
+    <article class="menu-board-row" data-tag="Vegetarian">
+      <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Creamy Tomato Basil" class="soup-thumb">
+      <div class="soup-details">
+        <div class="soup-title-row">
+          <span class="mono-index">01</span>
+          <h3>Creamy Tomato Basil</h3>
+          <span class="tag-stamp">Vegetarian</span>
+        </div>
+        <p class="chef-credit">Prepared by Chef Auguste · 340 kcal</p>
+        <p class="desc">Vine-ripened San Marzano tomatoes simmered with sweet basil, roasted garlic, and a swirl of Vermont heavy cream.</p>
+      </div>
+      <div class="soup-action">
+        <div class="mono-price-lg">$8.99</div>
+        <a href="/cart?id=p1" class="btn btn-primary">+ Add Bowl</a>
+      </div>
+    </article>
+    
+    <article class="menu-board-row" data-tag="Hearty">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Classic Chicken Noodle" class="soup-thumb">
+      <div class="soup-details">
+        <div class="soup-title-row">
+          <span class="mono-index">02</span>
+          <h3>Classic Chicken Noodle</h3>
+          <span class="tag-stamp">Hearty</span>
+        </div>
+        <p class="chef-credit">Prepared by Grandma Julia · 410 kcal</p>
+        <p class="desc">Slow-simmered golden bone broth with pulled herb-roasted chicken, hand-cut egg noodles, carrots, and celery.</p>
+      </div>
+      <div class="soup-action">
+        <div class="mono-price-lg">$9.99</div>
+        <a href="/cart?id=p2" class="btn btn-primary">+ Add Bowl</a>
+      </div>
+    </article>
+    
+    <article class="menu-board-row" data-tag="Chef's Special">
+      <img src="https://images.unsplash.com/photo-1588566565463-180a5b2090d2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="French Onion Supreme" class="soup-thumb">
+      <div class="soup-details">
+        <div class="soup-title-row">
+          <span class="mono-index">03</span>
+          <h3>French Onion Supreme</h3>
+          <span class="tag-stamp">Chef's Special</span>
+        </div>
+        <p class="chef-credit">Prepared by Chef Escoffier · 490 kcal</p>
+        <p class="desc">Caramelized Vidalia onions in rich beef &amp; thyme consommé, topped with toasted baguette and bubbly aged Gruyère.</p>
+      </div>
+      <div class="soup-action">
+        <div class="mono-price-lg">$11.99</div>
+        <a href="/cart?id=p3" class="btn btn-primary">+ Add Bowl</a>
+      </div>
+    </article>
+    
+    <article class="menu-board-row" data-tag="Vegetarian">
+      <img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Roasted Butternut &amp; Sage" class="soup-thumb">
+      <div class="soup-details">
+        <div class="soup-title-row">
+          <span class="mono-index">04</span>
+          <h3>Roasted Butternut &amp; Sage</h3>
+          <span class="tag-stamp">Vegetarian</span>
+        </div>
+        <p class="chef-credit">Prepared by Chef Elena · 310 kcal</p>
+        <p class="desc">Velvety honey-roasted butternut squash blended with crispy brown-butter sage, nutmeg, and toasted pepitas.</p>
+      </div>
+      <div class="soup-action">
+        <div class="mono-price-lg">$9.49</div>
+        <a href="/cart?id=p4" class="btn btn-primary">+ Add Bowl</a>
+      </div>
+    </article>
+    
+  </div>
+
+  <div class="sides-counter">
+    <div>
+      <span class="mono-label">HEARTH OVEN ADD-ONS</span>
+      <h3>Warm Bread for Dipping</h3>
+      <p>Baked every morning at 6:00 AM and sliced to order.</p>
+    </div>
+    <div class="sides-actions">
+      
+      <a href="/cart?id=s1" class="btn btn-secondary">
+        + Crusty Sourdough Boule ($2.50)
+      </a>
+      
+      <a href="/cart?id=s2" class="btn btn-secondary">
+        + Garlic Herb Focaccia ($3.25)
+      </a>
+      
+    </div>
+  </div>
+
+  <script>
+    function filterMenu(tag, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-board-row').forEach(row => {
+        row.style.display = (tag === 'all' || row.dataset.tag === tag) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong class="footer-brand">ShopSoup — Kettle &amp; Hearth</strong>
+        <p>Small-batch bone broths, local root vegetables &amp; naturally leavened bread.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/products">Daily Menu</a>
+        <a href="/cart">Order Bag (0)</a>
+        <a href="/reset">Reset Session</a>
+      </div>
+    </div>
+  </footer>
+
+</body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Daily Kettle &amp; Hearth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/bookstore.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    DAILY KETTLE REPORT — LADLING FROM 11:00 AM • COMPLIMENTARY HEARTH SOURDOUGH WITH TWO BOWLS
+  </div>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">EST. 2026</span>
+        <span class="logo-word">ShopSoup</span>
+      </a>
+      <nav>
+        <a href="/" class="">Kitchen</a>
+        <a href="/products" class="">Daily Menu</a>
+        <a href="/cart" class="nav-cart">
+          <span>Order Bag</span>
+          <span class="cart-pill">2</span>
+        </a>
+        
+          <a href="/auth" class="">Sign In</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+
+  <h1>Checkout</h1>
+  <p class="subtitle">Complete your details so our kitchen can start ladling your order.</p>
+
+  <div class="cart-layout">
+    <form method="POST" action="/checkout" class="cart-items-col">
+      <div class="card">
+        <h3 style="margin-bottom:1rem;">1. Fulfillment Method</h3>
+        <div class="radio-grid">
+          <label class="radio-card">
+            <input type="radio" name="order_type" value="Curbside Pickup" checked="">
+            <div>
+              <strong>Curbside Pickup</strong>
+              <span>Ready in 15–20 mins</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="order_type" value="Hot Delivery">
+            <div>
+              <strong>Hot Local Delivery</strong>
+              <span>Insulated thermal bag</span>
+            </div>
+          </label>
+        </div>
+
+        <h3 style="margin:1.5rem 0 1rem;">2. Contact Details</h3>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" value="" placeholder="e.g. Alex Rivera" required="">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address (for receipt &amp; live tracking)</label>
+          <input type="email" id="email" name="email" value="" placeholder="alex@oakland.edu" required="">
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Kitchen Notes (Optional)</label>
+          <input type="text" id="notes" name="notes" placeholder="Extra crackers, no garnish, allergies...">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Place Order • $12.18 →
+        </button>
+      </div>
+    </form>
+
+    <div class="cart-summary-col">
+      <div class="card summary-card">
+        <h3>In Your Order</h3>
+        
+        <div class="summary-line">
+          <span>1× Creamy Tomato Basil</span>
+          <span>$8.99</span>
+        </div>
+        
+        <div class="summary-line">
+          <span>1× Crusty Sourdough Boule</span>
+          <span>$2.50</span>
+        </div>
+        
+        <hr class="divider">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>$11.49</span>
+        </div>
+        <div class="summary-line">
+          <span>Tax</span>
+          <span>$0.69</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Due</span>
+          <span>$12.18</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong class="footer-brand">ShopSoup — Kettle &amp; Hearth</strong>
+        <p>Small-batch bone broths, local root vegetables &amp; naturally leavened bread.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/products">Daily Menu</a>
+        <a href="/cart">Order Bag (2)</a>
+        <a href="/reset">Reset Session</a>
+      </div>
+    </div>
+  </footer>
+
+</body></html>
