@@ -48,3 +48,6 @@ Ensure you have Conda installed on your system before setting up the project.
 	python app.py
 	```
 Then open the stated localhost in your browser.
+
+## Repository Sanitization Note (via agy)
+This private `ui-ux-final` repository was created from `css-for-ui-ux` via agy (Antigravity) with full branch/commit history preserved and API tokens/keys (`POSTHOG_API_KEY` values in `config.py`, `.swp` swap files, and `config` `.pyc` bytecode) scrubbed across all commits.
