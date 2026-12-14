@@ -19,31 +19,31 @@ The Soup Store is an e-commerce web application built with Python and Flask. The
 Ensure you have Conda installed on your system before setting up the project.
 
 ### Environment Setup
-*Change directory to correct location:
+* **Change directory to correct location:
 	```bash
 		cd <your-path-prefix-here>/GitHub/css-for-ui-ux
 	```
 	
-*Create a Conda environment using Python 3.10:
+* **Create a Conda environment using Python 3.10:
 
 
    ```bash
    conda create --name csi3210 python=3.10 -y
    ```
 
-*Activate the environment:
+* **Activate the environment:
 
    ```bash
    conda activate csi3210
    ```
-*Install needed dependencies:
+* **Install needed dependencies:
 	```bash
 	cd app_midterm
 	python -m pip install -r requirements.txt
 	```
 ### How to Run
 
-*Within the same directory as above, simply run:
+* **Within the same directory as above, simply run:
 	```bash
 	python app.py
 	```
