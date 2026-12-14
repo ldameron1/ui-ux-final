@@ -20,10 +20,10 @@
         <span class="logo-word">ShopSoup</span>
       </a>
       <nav>
-        <a href="/" class="{% if request.path == '/' %}nav-active{% endif %}">Kitchen</a>
+        <a href="/" class="{% if request.path == '/' %}nav-active{% endif %}">Home</a>
         <a href="/products" class="{% if request.path == '/products' %}nav-active{% endif %}">Daily Menu</a>
         <a href="/cart" class="nav-cart">
-          <span>Order Bag</span>
+          <span>Cart</span>
           <span class="cart-pill">{{ cart_count }}</span>
         </a>
         {% if session.get('user') %}
