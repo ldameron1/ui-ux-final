@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>app_midterm — Low-Fi &amp; High-Fi Wireframes (FigCraft MCP)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f4f4; color: #222; padding: 24px; }
+    header { max-width: 1480px; margin: 0 auto 24px; padding-bottom: 16px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.5rem; }
+    .meta { color: #555; font-size: 0.9rem; }
+    .board { max-width: 1480px; margin: 0 auto 32px; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    .board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .board h2 { font-size: 1.1rem; }
+    .board img { width: 100%; height: auto; display: block; border: 1px solid #ddd; }
+    .grid { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .card-head h3 { font-size: 1rem; }
+    .links { display: flex; gap: 10px; font-size: 0.85rem; flex-wrap: wrap; }
+    .links a { color: #222; text-decoration: underline; }
+    .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pane { border: 1px solid #ddd; padding: 8px; background: #fafafa; }
+    .pane-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+    .pane img { width: 100%; height: auto; display: block; }
+    @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>app_midterm — Low-Fi &amp; High-Fi Wireframes</h1>
+      <p class="meta">Generated via FigCraft MCP · Low-fidelity grayscale structure + pixel-accurate high-fidelity screens</p>
+    </div>
+    <div class="links">
+      <a href="app_midterm_wireframe.figcraft">Lo-Fi .figcraft</a>
+      <a href="app_midterm_wireframe.fig">Lo-Fi .fig</a>
+      <a href="app_midterm_hifi.figcraft">Hi-Fi .figcraft</a>
+      <a href="app_midterm_hifi.fig">Hi-Fi .fig</a>
+      <a href="figcraft_exports/all_screens_board_editable.svg">Lo-Fi Editable SVG</a>
+      <a href="figcraft_exports/all_screens_hifi_board_editable.svg">Hi-Fi Editable SVG</a>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>High-Fidelity Screens Overview</h2>
+      <div class="links">
+        <a href="figcraft_exports/all_screens_hifi_board.svg">Hi-Fi Board SVG</a>
+        <a href="figcraft_exports/all_screens_hifi_board.png">Hi-Fi Board PNG</a>
+      </div>
+    </div>
+    <img src="figcraft_exports/all_screens_hifi_board.png" alt="All 7 high-fidelity prototype screens">
+  </section>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>Low-Fidelity Screens Overview</h2>
+      <div class="links">
+        <a href="figcraft_exports/all_screens_board.svg">Lo-Fi Board SVG</a>
+        <a href="figcraft_exports/all_screens_board.png">Lo-Fi Board PNG</a>
+      </div>
+    </div>
+    <img src="figcraft_exports/all_screens_board.svg" alt="All 7 low-fidelity wireframe screens">
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 1: Home (/)</h3>
+        <div class="links">
+          <a href="figcraft_exports/01_home_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/01_home_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/01_home.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/01_home_wireframe.png" alt="Home wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/01_home_hifi.png" alt="Home hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/01_home.png" alt="Home render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 2: Catalog (/products)</h3>
+        <div class="links">
+          <a href="figcraft_exports/02_products_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/02_products_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/02_products.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/02_products_wireframe.png" alt="Catalog wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/02_products_hifi.png" alt="Catalog hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/02_products.png" alt="Catalog render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 3: Cart (/cart)</h3>
+        <div class="links">
+          <a href="figcraft_exports/03_cart_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/03_cart_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/03_cart.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/03_cart_wireframe.png" alt="Cart wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/03_cart_hifi.png" alt="Cart hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/03_cart.png" alt="Cart render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 4: Checkout (/checkout)</h3>
+        <div class="links">
+          <a href="figcraft_exports/04_checkout_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/04_checkout_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/04_checkout.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/04_checkout_wireframe.png" alt="Checkout wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/04_checkout_hifi.png" alt="Checkout hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/04_checkout.png" alt="Checkout render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 5: Confirmation (/confirmation)</h3>
+        <div class="links">
+          <a href="figcraft_exports/05_confirmation_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/05_confirmation_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/05_confirmation.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/05_confirmation_wireframe.png" alt="Confirmation wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/05_confirmation_hifi.png" alt="Confirmation hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/05_confirmation.png" alt="Confirmation render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 6: Storybook (/storybook)</h3>
+        <div class="links">
+          <a href="figcraft_exports/06_storybook_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/06_storybook_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/06_storybook.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/06_storybook_wireframe.png" alt="Storybook wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/06_storybook_hifi.png" alt="Storybook hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/06_storybook.png" alt="Storybook render"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Screen 7: Auth (/auth)</h3>
+        <div class="links">
+          <a href="figcraft_exports/07_auth_wireframe.svg">Lo-Fi SVG</a>
+          <a href="figcraft_exports/07_auth_hifi.svg">Hi-Fi SVG</a>
+          <a href="app_renders/07_auth.html">Rendered HTML</a>
+        </div>
+      </div>
+      <div class="split">
+        <div class="pane"><div class="pane-label">Low-Fi Wireframe</div><img src="figcraft_exports/07_auth_wireframe.png" alt="Auth wireframe"></div>
+        <div class="pane"><div class="pane-label">High-Fi FigCraft</div><img src="figcraft_exports/07_auth_hifi.png" alt="Auth hi-fi"></div>
+        <div class="pane"><div class="pane-label">App Render</div><img src="app_renders/07_auth.png" alt="Auth render"></div>
+      </div>
+    </article>
+  </section>
+</body>
+</html>

@@ -1,0 +1,240 @@
+{
+  "01_home": {
+    "scrollWidth": 1280,
+    "scrollHeight": 1447,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 1099.453125,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 1253.671875,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 1325.671875,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 1325.671875,
+      "right": 1280,
+      "bottom": 1447.25,
+      "left": 0
+    }
+  },
+  "02_products": {
+    "scrollWidth": 1280,
+    "scrollHeight": 1240,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 892.640625,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 1046.859375,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 1118.859375,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 1118.859375,
+      "right": 1280,
+      "bottom": 1240.4375,
+      "left": 0
+    }
+  },
+  "03_cart": {
+    "scrollWidth": 1280,
+    "scrollHeight": 900,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 552.203125,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 706.421875,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 778.421875,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 778.421875,
+      "right": 1280,
+      "bottom": 900,
+      "left": 0
+    }
+  },
+  "04_checkout": {
+    "scrollWidth": 1280,
+    "scrollHeight": 1019,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 671.21875,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 825.4375,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 897.4375,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 897.4375,
+      "right": 1280,
+      "bottom": 1019.015625,
+      "left": 0
+    }
+  },
+  "05_confirmation": {
+    "scrollWidth": 1280,
+    "scrollHeight": 900,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 552.203125,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 706.421875,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 778.421875,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 778.421875,
+      "right": 1280,
+      "bottom": 900,
+      "left": 0
+    }
+  },
+  "06_storybook": {
+    "scrollWidth": 1280,
+    "scrollHeight": 1452,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 1104.0625,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 1258.28125,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 1330.28125,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 1330.28125,
+      "right": 1280,
+      "bottom": 1451.859375,
+      "left": 0
+    }
+  },
+  "07_auth": {
+    "scrollWidth": 1280,
+    "scrollHeight": 949,
+    "headerRect": {
+      "x": 0,
+      "y": 34.84375,
+      "width": 1280,
+      "height": 79.375,
+      "top": 34.84375,
+      "right": 1280,
+      "bottom": 114.21875,
+      "left": 0
+    },
+    "mainRect": {
+      "x": 100,
+      "y": 154.21875,
+      "width": 1080,
+      "height": 601.390625,
+      "top": 154.21875,
+      "right": 1180,
+      "bottom": 755.609375,
+      "left": 100
+    },
+    "footerRect": {
+      "x": 0,
+      "y": 827.609375,
+      "width": 1280,
+      "height": 121.578125,
+      "top": 827.609375,
+      "right": 1280,
+      "bottom": 949.1875,
+      "left": 0
+    }
+  }
+}

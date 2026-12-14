@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart — Daily Kettle &amp; Hearth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/bookstore.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    DAILY KETTLE REPORT — LADLING FROM 11:00 AM • COMPLIMENTARY HEARTH SOURDOUGH WITH TWO BOWLS
+  </div>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">EST. 2026</span>
+        <span class="logo-word">ShopSoup</span>
+      </a>
+      <nav>
+        <a href="/" class="">Kitchen</a>
+        <a href="/products" class="">Daily Menu</a>
+        <a href="/cart" class="nav-cart">
+          <span>Order Bag</span>
+          <span class="cart-pill">2</span>
+        </a>
+        
+          <a href="/auth" class="">Sign In</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+
+  <h1>Your Soup Bag</h1>
+  <p class="subtitle">Review your bowls and adjust quantities before checkout.</p>
+
+  
+    <div class="cart-layout">
+      <div class="cart-items-col">
+        
+        <div class="card cart-row">
+          <div class="cart-item-info">
+            <h3>Creamy Tomato Basil</h3>
+            <p class="chef-credit">Chef Auguste • $8.99 each</p>
+          </div>
+
+          <div class="qty-controls">
+            <a href="/cart?id=p1&amp;action=dec" class="qty-btn">−</a>
+            <span class="qty-val">1</span>
+            <a href="/cart?id=p1&amp;action=add" class="qty-btn">+</a>
+          </div>
+
+          <div class="cart-line-total">
+            <strong>$8.99</strong>
+            <a href="/cart?id=p1&amp;action=remove" class="remove-link">Remove</a>
+          </div>
+        </div>
+        
+        <div class="card cart-row">
+          <div class="cart-item-info">
+            <h3>Crusty Sourdough Boule</h3>
+            <p class="chef-credit">Bistro Bakery • $2.50 each</p>
+          </div>
+
+          <div class="qty-controls">
+            <a href="/cart?id=s1&amp;action=dec" class="qty-btn">−</a>
+            <span class="qty-val">1</span>
+            <a href="/cart?id=s1&amp;action=add" class="qty-btn">+</a>
+          </div>
+
+          <div class="cart-line-total">
+            <strong>$2.50</strong>
+            <a href="/cart?id=s1&amp;action=remove" class="remove-link">Remove</a>
+          </div>
+        </div>
+        
+
+        <div class="upsell-box">
+          <span>🥖 Forgot bread for dipping?</span>
+          <div class="upsell-btns">
+            
+            <a href="/cart?id=s1" class="btn btn-secondary btn-sm">+ Crusty Sourdough Boule ($2.50)</a>
+            
+            <a href="/cart?id=s2" class="btn btn-secondary btn-sm">+ Garlic Herb Focaccia ($3.25)</a>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary-col">
+        <div class="card summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span>$11.49</span>
+          </div>
+          <div class="summary-line">
+            <span>Estimated Tax (6%)</span>
+            <span>$0.69</span>
+          </div>
+          <div class="summary-line">
+            <span>Eco-Insulated Packaging</span>
+            <span style="color:#15803d; font-weight:600;">FREE</span>
+          </div>
+          <hr class="divider">
+          <div class="summary-total">
+            <span>Total</span>
+            <span>$12.18</span>
+          </div>
+
+          <a href="/checkout" class="btn btn-primary btn-full" style="margin-top:1rem;">
+            Proceed to Checkout →
+          </a>
+          <a href="/products" class="btn btn-secondary btn-full" style="margin-top:0.6rem;">
+            ← Add More Soups
+          </a>
+        </div>
+      </div>
+    </div>
+  
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong class="footer-brand">ShopSoup — Kettle &amp; Hearth</strong>
+        <p>Small-batch bone broths, local root vegetables &amp; naturally leavened bread.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/products">Daily Menu</a>
+        <a href="/cart">Order Bag (2)</a>
+        <a href="/reset">Reset Session</a>
+      </div>
+    </div>
+  </footer>
+
+</body></html>

@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Specimen — ShopSoup — Daily Kettle &amp; Hearth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/bookstore.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    DAILY KETTLE REPORT — LADLING FROM 11:00 AM • COMPLIMENTARY HEARTH SOURDOUGH WITH TWO BOWLS
+  </div>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">EST. 2026</span>
+        <span class="logo-word">ShopSoup</span>
+      </a>
+      <nav>
+        <a href="/" class="">Kitchen</a>
+        <a href="/products" class="">Daily Menu</a>
+        <a href="/cart" class="nav-cart">
+          <span>Order Bag</span>
+          <span class="cart-pill">0</span>
+        </a>
+        
+          <a href="/auth" class="">Sign In</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+<style>
+  .specimen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 1.25rem;
+    border-bottom: 1.5px solid var(--border-ink);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .specimen-shell {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    background: var(--surface);
+    border: 1.5px solid var(--border-ink);
+    border-radius: 3px;
+    min-height: 580px;
+  }
+
+  /* ── Editorial Index Sidebar ───────────────────────────────── */
+  .specimen-index {
+    background: #EFE9DE;
+    border-right: 1.5px solid var(--border-ink);
+    padding: 1.5rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .index-heading {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .index-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .index-list li {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0.5rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.12s ease;
+  }
+
+  .index-list li span.num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .index-list li:hover {
+    background: var(--surface);
+    border-color: var(--border-subtle);
+  }
+
+  .index-list li.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--border-ink);
+  }
+
+  .index-list li.active span.num {
+    color: #E7DFD3;
+  }
+
+  /* ── Specimen Canvas ───────────────────────────────────────── */
+  .specimen-canvas {
+    padding: 2rem 2.25rem;
+    background: var(--bg-paper);
+  }
+
+  .sheet-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border-ink);
+    border-radius: 3px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sheet-box:last-child {
+    margin-bottom: 0;
+  }
+
+  .sheet-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.15rem;
+  }
+
+  /* ── Type Specimen Rows ────────────────────────────────────── */
+  .type-line {
+    display: grid;
+    grid-template-columns: 175px 1fr;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+
+  .type-line:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .type-spec-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .type-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  .type-family {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .type-note {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── Color Swatch Plates ───────────────────────────────────── */
+  .plate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .color-plate {
+    border: 1.5px solid var(--border-ink);
+    border-radius: 2px;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 122px;
+  }
+
+  .plate-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .plate-share {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .contrast-stamp {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.18rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+  }
+
+  .plate-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.55rem 0 0.2rem;
+  }
+
+  .plate-codes {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    opacity: 0.9;
+  }
+
+  /* ── Annotated Card Layout ─────────────────────────────────── */
+  .annotated-grid {
+    display: grid;
+    grid-template-columns: 315px 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .callout-ledger {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .callout-ledger li {
+    background: var(--surface);
+    border: 1.5px solid var(--border-ink);
+    border-radius: 2px;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .callout-ledger strong {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .callout-ledger span {
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 840px) {
+    .specimen-shell, .plate-grid, .annotated-grid {
+      grid-template-columns: 1fr;
+    }
+    .specimen-index {
+      border-right: none;
+      border-bottom: 1.5px solid var(--border-ink);
+    }
+  }
+</style>
+
+<div class="specimen-header">
+  <div>
+    <span class="mono-label">DESIGN SYSTEM LEDGER • D4 SPECIFICATION</span>
+    <h1>Type Specimen &amp; Color Plates</h1>
+  </div>
+  <span class="tag-stamp">WCAG 2.1 AA VERIFIED</span>
+</div>
+
+<div class="specimen-shell">
+  <aside class="specimen-index">
+    <div>
+      <div class="index-heading">I. Foundations</div>
+      <ul class="index-list">
+        <li class="active" onclick="renderSheet(this, 'overview')">
+          <span>Combined Sheet</span>
+          <span class="num">01</span>
+        </li>
+        <li onclick="renderSheet(this, 'typography')">
+          <span>Type Scale</span>
+          <span class="num">02</span>
+        </li>
+        <li onclick="renderSheet(this, 'colors')">
+          <span>Color &amp; Contrast</span>
+          <span class="num">03</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="index-heading">II. Applied UI</div>
+      <ul class="index-list">
+        <li onclick="renderSheet(this, 'specimen')">
+          <span>Annotated Card</span>
+          <span class="num">04</span>
+        </li>
+        <li onclick="renderSheet(this, 'controls')">
+          <span>Inputs &amp; Stamps</span>
+          <span class="num">05</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <section class="specimen-canvas" id="specimen-canvas">
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">FIG. 01 — MODULAR TYPE SCALE (FRAUNCES + INSTRUMENT SANS + DM MONO)</span>
+          <span class="mono-label">6 STEPS</span>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H1 • 42px (2.6rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:2.2rem; font-weight:700; line-height:1.1;">Comfort in every ladle.</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H2 • 28px (1.75rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:1.65rem; font-weight:700;">Featured Kettles</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H3 • 20px (1.25rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700;">Creamy Tomato Basil</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">BODY • 16px (1rem)</span>
+            <span class="type-family">Instrument Sans</span>
+          </div>
+          <div style="font-size:0.96rem; color:#36312C;">Vine-ripened San Marzano tomatoes simmered with sweet basil and Vermont cream.</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">LABEL • 14px (0.9rem)</span>
+            <span class="type-family">Instrument Sans 600</span>
+          </div>
+          <div style="font-size:0.9rem; font-weight:600;">+ Add 16oz Bowl • View Today’s Kettle →</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">META • 12px (0.75rem)</span>
+            <span class="type-family">DM Mono 500</span>
+          </div>
+          <div><span class="tag-stamp">VEGETARIAN</span> <span class="mono-label" style="display:inline; margin-left:0.5rem;">NO. 01 • $8.99 • 340 KCAL</span></div>
+        </div>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">FIG. 02 — 60–30–10 PALETTE &amp; WCAG 2.1 AA CONTRAST PAIRS</span>
+          <span class="mono-label">MIN 4.5:1</span>
+        </div>
+
+        <div class="plate-grid">
+          <div class="color-plate" style="background:#F4EFE6; color:#181512;">
+            <div class="plate-header">
+              <span class="plate-share">60% • Unbleached Paper</span>
+              <span class="contrast-stamp">15.8 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Espresso Ink on Paper</div>
+            <div class="plate-codes">BG #F4EFE6 • INK #181512</div>
+          </div>
+
+          <div class="color-plate" style="background:#FCFBF8; color:#57514A;">
+            <div class="plate-header">
+              <span class="plate-share">30% • Warm Ivory Surface</span>
+              <span class="contrast-stamp">7.4 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Stone Secondary on Ivory</div>
+            <div class="plate-codes">BG #FCFBF8 • INK #57514A</div>
+          </div>
+
+          <div class="color-plate" style="background:#B83A14; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% • Roasted Tomato CTA</span>
+              <span class="contrast-stamp">5.6 : 1 PASS</span>
+            </div>
+            <div class="plate-title">White Label on Terracotta</div>
+            <div class="plate-codes">BG #B83A14 • INK #FFFFFF</div>
+          </div>
+
+          <div class="color-plate" style="background:#23533A; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% • Herb Sage Status</span>
+              <span class="contrast-stamp">8.9 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Order Confirmed Stamp</div>
+            <div class="plate-codes">BG #23533A • INK #FFFFFF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+</div>
+
+<script>
+  const SHEETS = {
+    overview: `
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">FIG. 01 — MODULAR TYPE SCALE (FRAUNCES + INSTRUMENT SANS + DM MONO)</span>
+          <span class="mono-label">6 STEPS</span>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H1 • 42px (2.6rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:2.2rem; font-weight:700; line-height:1.1;">Comfort in every ladle.</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H2 • 28px (1.75rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:1.65rem; font-weight:700;">Featured Kettles</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">H3 • 20px (1.25rem)</span>
+            <span class="type-family">Fraunces Bold</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700;">Creamy Tomato Basil</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">BODY • 16px (1rem)</span>
+            <span class="type-family">Instrument Sans</span>
+          </div>
+          <div style="font-size:0.96rem; color:#36312C;">Vine-ripened San Marzano tomatoes simmered with sweet basil and Vermont cream.</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">LABEL • 14px (0.9rem)</span>
+            <span class="type-family">Instrument Sans 600</span>
+          </div>
+          <div style="font-size:0.9rem; font-weight:600;">+ Add 16oz Bowl • View Today’s Kettle →</div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col">
+            <span class="type-code">META • 12px (0.75rem)</span>
+            <span class="type-family">DM Mono 500</span>
+          </div>
+          <div><span class="tag-stamp">VEGETARIAN</span> <span class="mono-label" style="display:inline; margin-left:0.5rem;">NO. 01 • $8.99 • 340 KCAL</span></div>
+        </div>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">FIG. 02 — 60–30–10 PALETTE & WCAG 2.1 AA CONTRAST PAIRS</span>
+          <span class="mono-label">MIN 4.5:1</span>
+        </div>
+
+        <div class="plate-grid">
+          <div class="color-plate" style="background:#F4EFE6; color:#181512;">
+            <div class="plate-header">
+              <span class="plate-share">60% • Unbleached Paper</span>
+              <span class="contrast-stamp">15.8 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Espresso Ink on Paper</div>
+            <div class="plate-codes">BG #F4EFE6 • INK #181512</div>
+          </div>
+
+          <div class="color-plate" style="background:#FCFBF8; color:#57514A;">
+            <div class="plate-header">
+              <span class="plate-share">30% • Warm Ivory Surface</span>
+              <span class="contrast-stamp">7.4 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Stone Secondary on Ivory</div>
+            <div class="plate-codes">BG #FCFBF8 • INK #57514A</div>
+          </div>
+
+          <div class="color-plate" style="background:#B83A14; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% • Roasted Tomato CTA</span>
+              <span class="contrast-stamp">5.6 : 1 PASS</span>
+            </div>
+            <div class="plate-title">White Label on Terracotta</div>
+            <div class="plate-codes">BG #B83A14 • INK #FFFFFF</div>
+          </div>
+
+          <div class="color-plate" style="background:#23533A; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% • Herb Sage Status</span>
+              <span class="contrast-stamp">8.9 : 1 PASS</span>
+            </div>
+            <div class="plate-title">Order Confirmed Stamp</div>
+            <div class="plate-codes">BG #23533A • INK #FFFFFF</div>
+          </div>
+        </div>
+      </div>
+    `,
+
+    typography: `
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">COMPLETE TYPE SCALE & UX JUSTIFICATION</span>
+          <span class="mono-label">BASE: 16PX</span>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">42px / 2.6rem</span><span class="type-family">H1 Hero Headline</span></div>
+          <div>
+            <div style="font-family:var(--font-serif); font-size:2.4rem; font-weight:700; line-height:1.1;">Today’s Soup Kettle</div>
+            <p class="type-note">Anchors visual entry and establishes editorial bistro authority.</p>
+          </div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">28px / 1.75rem</span><span class="type-family">H2 Section Heading</span></div>
+          <div>
+            <div style="font-family:var(--font-serif); font-size:1.75rem; font-weight:700;">Featured Kettles</div>
+            <p class="type-note">Separates content groups cleanly without competing with H1.</p>
+          </div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">20px / 1.25rem</span><span class="type-family">H3 Item Title</span></div>
+          <div>
+            <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700;">French Onion Supreme</div>
+            <p class="type-note">Makes dish names immediately scannable on dense menu boards.</p>
+          </div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">16px / 1rem</span><span class="type-family">Body Copy</span></div>
+          <div>
+            <div style="font-size:1rem;">Caramelized Vidalia onions in rich beef & thyme consommé with aged Gruyère.</div>
+            <p class="type-note">Accessible default reading size for all age groups and viewports.</p>
+          </div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">14px / 0.9rem</span><span class="type-family">UI Controls & Nav</span></div>
+          <div>
+            <div style="font-size:0.9rem; font-weight:600;">Proceed to Checkout →</div>
+            <p class="type-note">Fits action labels cleanly inside 44px+ tactile button targets.</p>
+          </div>
+        </div>
+
+        <div class="type-line">
+          <div class="type-spec-col"><span class="type-code">12px / 0.75rem</span><span class="type-family">DM Mono Metadata</span></div>
+          <div>
+            <div class="mono-label" style="color:var(--ink);">NO. 03 • CHEF ESCOFFIER • 490 KCAL</div>
+            <p class="type-note">Monospace numerals align prices and calories cleanly in columns.</p>
+          </div>
+        </div>
+      </div>
+    `,
+
+    colors: `
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">60–30–10 HARMONY & WCAG 2.1 AA CONTRAST VERIFICATION</span>
+          <span class="mono-label">ALL PAIRS ≥ 4.5:1</span>
+        </div>
+
+        <div class="plate-grid">
+          <div class="color-plate" style="background:#F4EFE6; color:#181512;">
+            <div class="plate-header">
+              <span class="plate-share">60% Dominant • Paper</span>
+              <span class="contrast-stamp">15.8 : 1 AA/AAA</span>
+            </div>
+            <div class="plate-title">Primary Ink on Unbleached Paper</div>
+            <div class="plate-codes">--bg-paper: #F4EFE6 | --ink: #181512</div>
+          </div>
+
+          <div class="color-plate" style="background:#181512; color:#E7DFD3;">
+            <div class="plate-header">
+              <span class="plate-share">30% Secondary • Ink</span>
+              <span class="contrast-stamp">14.2 : 1 AA/AAA</span>
+            </div>
+            <div class="plate-title">Warm Cream on Deep Espresso</div>
+            <div class="plate-codes">BG: #181512 | TEXT: #E7DFD3</div>
+          </div>
+
+          <div class="color-plate" style="background:#B83A14; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% Accent • Terracotta</span>
+              <span class="contrast-stamp">5.6 : 1 AA PASS</span>
+            </div>
+            <div class="plate-title">+ Add 16oz Bowl</div>
+            <div class="plate-codes">--primary: #B83A14 | TEXT: #FFFFFF</div>
+          </div>
+
+          <div class="color-plate" style="background:#23533A; color:#FFFFFF;">
+            <div class="plate-header">
+              <span class="plate-share">10% Accent • Herb Sage</span>
+              <span class="contrast-stamp">8.9 : 1 AA PASS</span>
+            </div>
+            <div class="plate-title">Order Confirmed ✓</div>
+            <div class="plate-codes">--accent-sage: #23533A | TEXT: #FFFFFF</div>
+          </div>
+
+          <div class="color-plate" style="background:#FCFBF8; color:#57514A;">
+            <div class="plate-header">
+              <span class="plate-share">Secondary Copy</span>
+              <span class="contrast-stamp">7.4 : 1 AA/AAA</span>
+            </div>
+            <div class="plate-title">Muted Stone on Ivory Card</div>
+            <div class="plate-codes">--surface: #FCFBF8 | --ink-muted: #57514A</div>
+          </div>
+
+          <div class="color-plate" style="background:#EAE2D3; color:#181512;">
+            <div class="plate-header">
+              <span class="plate-share">Dietary Stamp</span>
+              <span class="contrast-stamp">13.9 : 1 AA/AAA</span>
+            </div>
+            <div class="plate-title">VEGETARIAN • CHEF’S SPECIAL</div>
+            <div class="plate-codes">--badge-bg: #EAE2D3 | --ink: #181512</div>
+          </div>
+        </div>
+      </div>
+    `,
+
+    specimen: `
+      <div class="annotated-grid">
+        <article class="editorial-card">
+          <div class="editorial-card-meta">
+            <span class="mono-label">NO. 01 / VEGETARIAN</span>
+            <span class="mono-price">$8.99</span>
+          </div>
+          <div class="editorial-card-img">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Creamy Tomato Basil">
+          </div>
+          <div class="editorial-card-body">
+            <h3>Creamy Tomato Basil</h3>
+            <p class="chef-credit">Recipe by Chef Auguste · 340 kcal</p>
+            <p class="desc">Vine-ripened San Marzano tomatoes simmered with sweet basil, roasted garlic, and Vermont cream.</p>
+            <button type="button" class="btn btn-primary btn-full">+ Add 16oz Bowl</button>
+          </div>
+        </article>
+
+        <ul class="callout-ledger">
+          <li>
+            <strong>01. Monospace Index & Price (12px / DM Mono)</strong>
+            <span>#181512 ink on #EFE9DE header strip (14.8:1 WCAG AA)</span>
+          </li>
+          <li>
+            <strong>02. H3 Dish Title (20px / Fraunces Bold)</strong>
+            <span>High-contrast editorial serif on #FCFBF8 ivory surface</span>
+          </li>
+          <li>
+            <strong>03. Chef & Calorie Caption (12px / DM Mono)</strong>
+            <span>#57514A muted stone metadata (7.4:1 WCAG AA contrast)</span>
+          </li>
+          <li>
+            <strong>04. Body Description (16px / Instrument Sans)</strong>
+            <span>1.55 line-height for effortless readability across devices</span>
+          </li>
+          <li>
+            <strong>05. Primary CTA Button (14px / Instrument Sans 600)</strong>
+            <span>#FFFFFF label on #B83A14 roasted tomato (5.6:1 AA pass)</span>
+          </li>
+        </ul>
+      </div>
+    `,
+
+    controls: `
+      <div class="sheet-box">
+        <div class="sheet-bar">
+          <span class="mono-label">TACTILE CONTROLS, STAMPS & FORM FIELDS</span>
+          <span class="mono-label">1.5PX INK BORDERS</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; margin-bottom:1.75rem;">
+          <button type="button" class="btn btn-primary">+ Add 16oz Bowl</button>
+          <button type="button" class="btn btn-secondary">← Back to Menu</button>
+          <span class="tag-stamp">VEGETARIAN</span>
+          <span style="background:#23533A; color:#FFFFFF; font-family:var(--font-mono); font-size:0.72rem; padding:0.25rem 0.6rem; border:1px solid #181512;">ORDER SENT ✓</span>
+        </div>
+
+        <div class="form-group" style="max-width:380px; margin-bottom:0;">
+          <label>Curbside Pickup Name (12px Mono Label / 16px Input)</label>
+          <input type="text" value="Maya Lin — 12:30 PM Pickup" readonly>
+        </div>
+      </div>
+    `
+  };
+
+  function renderSheet(el, key) {
+    document.querySelectorAll('.index-list li').forEach(li => li.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('specimen-canvas').innerHTML = SHEETS[key];
+  }
+
+  document.getElementById('specimen-canvas').innerHTML = SHEETS.overview;
+</script>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong class="footer-brand">ShopSoup — Kettle &amp; Hearth</strong>
+        <p>Small-batch bone broths, local root vegetables &amp; naturally leavened bread.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/products">Daily Menu</a>
+        <a href="/cart">Order Bag (0)</a>
+        <a href="/reset">Reset Session</a>
+      </div>
+    </div>
+  </footer>
+
+</body></html>
